@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>Our Little Story | A Special Invitation</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300..700&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Quicksand:wght@300..700&family=Caveat:wght@400..700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet"/>
+
+<script>
+tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+        "on-secondary-fixed":"#251a00","outline":"#857373","secondary-fixed":"#ffdf9b",
+        "surface-container-highest":"#e8e1da","outline-variant":"#d7c1c1","primary":"#8b4c50",
+        "surface-variant":"#e8e1da","surface-container":"#f4ede5","tertiary-container":"#e29b8a",
+        "on-primary":"#ffffff","surface-tint":"#8b4c50","on-primary-fixed":"#380b10",
+        "on-primary-fixed-variant":"#6f3539","on-secondary-fixed-variant":"#5b4300",
+        "surface":"#fff8f1","surface-bright":"#fff8f1","on-tertiary-fixed-variant":"#6c382b",
+        "tertiary-fixed":"#ffdad2","on-tertiary-fixed":"#360e05","primary-container":"#e5989b",
+        "inverse-on-surface":"#f7f0e8","primary-fixed":"#ffdada","error-container":"#ffdad6",
+        "surface-dim":"#dfd9d1","tertiary-fixed-dim":"#ffb4a2","error":"#ba1a1a",
+        "surface-container-low":"#f9f3eb","inverse-primary":"#ffb3b5","on-tertiary":"#ffffff",
+        "on-surface":"#1e1b17","on-secondary":"#ffffff","secondary":"#785a00",
+        "on-error-container":"#93000a","on-background":"#1e1b17","secondary-container":"#ffd167",
+        "surface-container-lowest":"#ffffff","on-error":"#ffffff","on-primary-container":"#672f33",
+        "on-surface-variant":"#524343","tertiary":"#884f41","on-secondary-container":"#765900",
+        "inverse-surface":"#33302b","surface-container-high":"#eee7df",
+        "secondary-fixed-dim":"#edc157","background":"#fff8f1","on-tertiary-container":"#653226",
+        "primary-fixed-dim":"#ffb3b5"
+      },
+      borderRadius: { DEFAULT:"1rem", lg:"2rem", xl:"32px", full:"9999px" },
+      spacing: { unit:"4px","section-margin":"32px","stack-gap":"16px","element-gap":"12px","container-padding":"20px" },
+      fontFamily: {
+        "body-sm":["Quicksand"],"headline-lg":["Poppins"],"handwritten-note":["Caveat"],
+        "body-md":["Quicksand"],"label-caps":["Plus Jakarta Sans"],"display-romantic":["Plus Jakarta Sans"]
+      },
+      fontSize: {
+        "body-sm":["14px",{lineHeight:"20px",fontWeight:"500"}],
+        "headline-lg":["24px",{lineHeight:"32px",fontWeight:"700"}],
+        "handwritten-note":["24px",{lineHeight:"32px",fontWeight:"400"}],
+        "body-md":["16px",{lineHeight:"24px",fontWeight:"500"}],
+        "label-caps":["12px",{lineHeight:"16px",letterSpacing:"0.05em",fontWeight:"700"}],
+        "display-romantic":["32px",{lineHeight:"40px",letterSpacing:"-0.02em",fontWeight:"800"}]
+      }
+    }
+  }
+}
+</script>
+
+<style>
+  body {
+    background: linear-gradient(135deg, #fff8f1 0%, #ffdad2 100%);
+    min-height: 100vh;
+    overflow-x: hidden;
+    overflow-y: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  .bg-elements { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+
+  .floating-heart {
+    position: absolute; color: #e5989b; opacity: 0.4;
+    animation: float-up var(--dur, 10s) infinite linear;
+    animation-delay: var(--del, 0s);
+  }
+  .twinkling-star {
+    position: absolute; background: #ffd167; width: 4px; height: 4px;
+    border-radius: 50%; box-shadow: 0 0 10px #ffd167;
+    animation: twinkle 3s infinite ease-in-out;
+  }
+  @keyframes float-up {
+    0% { transform: translateY(100vh) scale(0.5); opacity: 0; }
+    50% { opacity: 0.4; }
+    100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.3; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.5); }
+  }
+
+  .glass-card {
+    backdrop-filter: blur(16px); background: rgba(255,255,255,0.75);
+    border: 1px solid rgba(255,255,255,0.8);
+    box-shadow: 0 20px 40px rgba(139,76,80,0.12);
+  }
+
+  .btn-squish { transition: transform 0.2s cubic-bezier(0.175,0.885,0.32,1.275); }
+  .btn-squish:active { transform: scale(0.92); }
+
+  .sticker-bounce { animation: sticker-wobble 4s ease-in-out infinite; }
+  @keyframes sticker-wobble {
+    0%, 100% { transform: rotate(-3deg) translateY(0); }
+    50% { transform: rotate(3deg) translateY(-5px); }
+  }
+
+  .heartbeat { animation: heart-pulse 1.5s infinite ease-in-out; }
+  @keyframes heart-pulse {
+    0%, 100% { transform: scale(1); }
+    15% { transform: scale(1.05); }
+    30% { transform: scale(1); }
+    45% { transform: scale(1.1); }
+  }
+
+  .screen { display: none; opacity: 0; transform: translateY(20px); flex-direction: column; align-items: center; width: 100%; }
+  .screen.active {
+    display: flex; opacity: 1; transform: translateY(0);
+    animation: screenSlide 0.5s ease-out forwards;
+  }
+  @keyframes screenSlide {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .bear-box {
+    width: 160px; height: 160px; overflow: hidden; border-radius: 20px;
+    display: flex; justify-content: center; align-items: center;
+    background: white; padding: 10px;
+    box-shadow: 0 8px 16px rgba(139,76,80,0.05);
+    margin-bottom: 24px;
+  }
+
+  /* Sprite positions for 2x2 bear sheet */
+  .sprite { width: 320px; height: 320px; max-width: none; display: block; transition: transform 0.3s ease; }
+  .sprite-shy     { transform: translate(0, 0); }
+  .sprite-plead   { transform: translate(-160px, 0); }
+  .sprite-happy   { transform: translate(0, -160px); }
+  .sprite-sad     { transform: translate(-160px, -160px); }
+
+  /* No button when floating */
+  #noBtn {
+    transition: all 0.12s ease-out;
+    z-index: 60;
+  }
+
+  /* Flavor single-select */
+  .flavor-card { transition: all 0.25s ease; }
+  .flavor-card.selected {
+    background: #e5989b !important;
+    border-color: #8b4c50 !important;
+    transform: scale(1.05);
+    box-shadow: 0 0 0 3px rgba(139,76,80,0.15);
+  }
+
+  /* Canvas */
+  #confetti { position: fixed; inset: 0; pointer-events: none; z-index: 40; }
+
+  /* Yes growing */
+  #yesBtn { transition: transform 0.3s cubic-bezier(0.25,1,0.5,1); }
+
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-thumb { background: #e5989b; border-radius: 99px; }
+</style>
+</head>
+
+<body class="font-body-md text-on-surface">
+
+<!-- Header from Stitch Design -->
+<header class="fixed top-0 w-full z-50 flex justify-center items-center py-4 bg-surface/40 backdrop-blur-md border-b border-surface-container-highest/20">
+  <h1 class="font-display-romantic text-headline-lg text-primary drop-shadow-sm">Our Little Story</h1>
+</header>
+
+<div class="bg-elements" id="starLayer"></div>
+<div class="bg-elements" id="heartLayer"></div>
+<canvas id="confetti"></canvas>
+
+<main class="relative z-10 w-full max-w-[400px] flex items-center justify-center mt-20 mb-8">
+<div class="glass-card w-full rounded-xl p-8 flex flex-col items-center text-center relative overflow-visible">
+
+  <!-- ===== SCREEN 1: LOVE LETTER ===== -->
+  <div class="screen active" id="screen-1">
+    <div class="bear-box sticker-bounce">
+      <div class="overflow-hidden w-[160px] h-[160px]">
+        <img alt="Shy Bear" class="sprite sprite-shy" id="bear0"
+          src="https://lh3.googleusercontent.com/aida-public/AB6AXuAU3PdRj9NM-JRJ6Joc5t_N9KdjfU_7AwaXmd6DfKT-ht9Uy9fXwZuqYCU76_MSslEt5T7ZY8Xxorf2SUvQpLuTW2oKWis54ADU5oqOpe0vUTd6gETI-t0wDOpPTDuCqkNNIrJi-BWBF69oyttxx2-RGl2rfQP-AIh_VLmkPqYTGMeHXgaunsfdbLyIj-i6E4aXNZHhoZ_6Te7sogaSy212OB2Z3I2zG5SqGfXw6gfyobUeO0CgZ4NyBxv0x3zNV02sk1ERsoEIkjQW"/>
+      </div>
+    </div>
+
+    <div class="mb-4 text-primary font-handwritten-note italic text-handwritten-note leading-relaxed">
+      "Roses are red,<br/>
+      Violets are blue,<br/>
+      Everything is sweeter,<br/>
+      Whenever I'm with you."
+    </div>
+
+    <p class="text-body-sm text-outline mb-8 px-2 leading-relaxed">
+      Before I ask you something important, I just want you to know —
+      you make every single day brighter. I love you more than words can say. ♥
+    </p>
+
+    <button class="btn-squish w-full bg-primary-container text-on-primary-container py-4 rounded-full font-bold shadow-lg flex items-center justify-center gap-2"
+      onclick="goTo(2)">
+      Continue 💌
+    </button>
+  </div>
+
+  <!-- ===== SCREEN 2: THE PROPOSAL ===== -->
+  <div class="screen" id="screen-2">
+    <div class="bear-box sticker-bounce">
+      <div class="overflow-hidden w-[160px] h-[160px]">
+        <img alt="Pleading Bear" class="sprite sprite-plead" id="bearProposal"
+          src="https://lh3.googleusercontent.com/aida-public/AB6AXuAU3PdRj9NM-JRJ6Joc5t_N9KdjfU_7AwaXmd6DfKT-ht9Uy9fXwZuqYCU76_MSslEt5T7ZY8Xxorf2SUvQpLuTW2oKWis54ADU5oqOpe0vUTd6gETI-t0wDOpPTDuCqkNNIrJi-BWBF69oyttxx2-RGl2rfQP-AIh_VLmkPqYTGMeHXgaunsfdbLyIj-i6E4aXNZHhoZ_6Te7sogaSy212OB2Z3I2zG5SqGfXw6gfyobUeO0CgZ4NyBxv0x3zNV02sk1ERsoEIkjQW"/>
+      </div>
+    </div>
+
+    <h2 class="font-headline-lg text-primary mb-6 px-2">Will you go on an ice cream date with me? 🍦</h2>
+    <p class="text-body-sm text-outline mb-8">Please say yes... pretty please? 👉👈</p>
+
+    <div class="flex flex-col gap-4 w-full items-center">
+      <button id="yesBtn"
+        class="btn-squish heartbeat w-full bg-primary text-white py-5 rounded-full font-bold text-xl shadow-[0_10px_30px_rgba(139,76,80,0.3)]">
+        YES 💖
+      </button>
+      <button id="noBtn"
+        class="btn-squish text-outline font-medium hover:text-primary transition-colors text-sm py-2 px-6 rounded-full">
+        No, maybe later...
+      </button>
+    </div>
+  </div>
+
+  <!-- ===== SCREEN 3: YES → DATE FORM ===== -->
+  <div class="screen" id="screen-3">
+    <div class="bear-box sticker-bounce">
+      <div class="overflow-hidden w-[160px] h-[160px]">
+        <img alt="Happy Bear" class="sprite sprite-happy"
+          src="https://lh3.googleusercontent.com/aida-public/AB6AXuAU3PdRj9NM-JRJ6Joc5t_N9KdjfU_7AwaXmd6DfKT-ht9Uy9fXwZuqYCU76_MSslEt5T7ZY8Xxorf2SUvQpLuTW2oKWis54ADU5oqOpe0vUTd6gETI-t0wDOpPTDuCqkNNIrJi-BWBF69oyttxx2-RGl2rfQP-AIh_VLmkPqYTGMeHXgaunsfdbLyIj-i6E4aXNZHhoZ_6Te7sogaSy212OB2Z3I2zG5SqGfXw6gfyobUeO0CgZ4NyBxv0x3zNV02sk1ERsoEIkjQW"/>
+      </div>
+    </div>
+
+    <h2 class="font-headline-lg text-primary mb-4">Yay! Let's Plan! ✨</h2>
+    <p class="text-body-sm text-outline mb-4">Ice cream is on me, obviously 🍨</p>
+
+    <form id="yesForm" class="w-full text-left space-y-4">
+      <div>
+        <label class="font-label-caps text-outline text-[10px] uppercase block mb-1">What's your favorite thing about me? 🙈</label>
+        <textarea class="w-full bg-surface-container border-none rounded-lg p-3 text-body-sm focus:ring-2 focus:ring-primary-container transition-all" name="favorite_thing" required placeholder="Be honest! Tell me everything..." rows="2"></textarea>
+      </div>
+      <div>
+        <label class="font-label-caps text-outline text-[10px] uppercase block mb-1">Pick a Day in <span id="monthLabel"></span></label>
+        <input class="w-full bg-surface-container border-none rounded-lg p-3 text-body-sm focus:ring-2 focus:ring-primary-container transition-all" type="date" id="datePick" name="date" required/>
+      </div>
+      <div>
+        <label class="font-label-caps text-outline text-[10px] uppercase block mb-2">Pick our ice cream flavor</label>
+        <div class="grid grid-cols-2 gap-2">
+          <label class="flavor-card selected p-3 rounded-lg bg-surface-container-low border border-transparent cursor-pointer flex flex-col items-center">
+            <input type="radio" name="vibe" value="Chocolate Heaven" class="hidden" checked required/>
+            <span class="text-2xl">🍫</span><span class="text-[10px] font-bold text-primary">Chocolate</span>
+          </label>
+          <label class="flavor-card p-3 rounded-lg bg-surface-container-low border border-transparent cursor-pointer flex flex-col items-center">
+            <input type="radio" name="vibe" value="Strawberry Dream" class="hidden"/>
+            <span class="text-2xl">🍓</span><span class="text-[10px] font-bold text-primary">Strawberry</span>
+          </label>
+          <label class="flavor-card p-3 rounded-lg bg-surface-container-low border border-transparent cursor-pointer flex flex-col items-center">
+            <input type="radio" name="vibe" value="Vanilla Bliss" class="hidden"/>
+            <span class="text-2xl">🍦</span><span class="text-[10px] font-bold text-primary">Vanilla</span>
+          </label>
+          <label class="flavor-card p-3 rounded-lg bg-surface-container-low border border-transparent cursor-pointer flex flex-col items-center">
+            <input type="radio" name="vibe" value="Cookies & Cream" class="hidden"/>
+            <span class="text-2xl">🍪</span><span class="text-[10px] font-bold text-primary">Cookies</span>
+          </label>
+        </div>
+      </div>
+      <button type="submit" id="subYes"
+        class="btn-squish w-full bg-primary-container text-on-primary-container mt-2 py-4 rounded-full font-bold shadow-md">
+        Send to my favorite person 💌
+      </button>
+    </form>
+  </div>
+
+  <!-- ===== SCREEN 4: NO → REJECTION FORM ===== -->
+  <div class="screen" id="screen-4">
+    <div class="bear-box sticker-bounce">
+      <div class="overflow-hidden w-[160px] h-[160px]">
+        <img alt="Sad Bear" class="sprite sprite-sad"
+          src="https://lh3.googleusercontent.com/aida-public/AB6AXuAU3PdRj9NM-JRJ6Joc5t_N9KdjfU_7AwaXmd6DfKT-ht9Uy9fXwZuqYCU76_MSslEt5T7ZY8Xxorf2SUvQpLuTW2oKWis54ADU5oqOpe0vUTd6gETI-t0wDOpPTDuCqkNNIrJi-BWBF69oyttxx2-RGl2rfQP-AIh_VLmkPqYTGMeHXgaunsfdbLyIj-i6E4aXNZHhoZ_6Te7sogaSy212OB2Z3I2zG5SqGfXw6gfyobUeO0CgZ4NyBxv0x3zNV02sk1ERsoEIkjQW"/>
+      </div>
+    </div>
+
+    <h2 class="font-headline-lg text-primary mb-2">Aww okay... 💔</h2>
+    <p class="text-body-sm text-outline mb-6">That's fine, but can you at least tell me why? 🥺<br/>(I promise I won't cry... maybe)</p>
+
+    <form id="noForm" class="w-full space-y-4">
+      <div>
+        <label class="font-label-caps text-outline text-[10px] uppercase block mb-1">What's the reason? 🙈</label>
+        <textarea class="w-full bg-surface-container border-none rounded-lg p-3 text-body-sm focus:ring-2 focus:ring-primary-container" name="reason" required placeholder="Tell me what's on your mind..." rows="3"></textarea>
+      </div>
+      <div>
+        <label class="font-label-caps text-outline text-[10px] uppercase block mb-1">What would you prefer instead?</label>
+        <input class="w-full bg-surface-container border-none rounded-lg p-3 text-body-sm focus:ring-2 focus:ring-primary-container" type="text" name="prefer_instead" placeholder="e.g. just friends, maybe later, etc."/>
+      </div>
+      <button type="submit" id="subNo"
+        class="btn-squish w-full bg-surface-container-highest text-on-surface-variant py-4 rounded-full font-bold">
+        Send your answer 📩
+      </button>
+      <button type="button" class="text-xs text-primary underline w-full" onclick="goTo(2)">
+        Actually, YES! Take me back 💖
+      </button>
+    </form>
+  </div>
+
+  <!-- ===== SCREEN 5: YES SUCCESS ===== -->
+  <div class="screen" id="screen-5">
+    <div class="bear-box sticker-bounce scale-110">
+      <div class="overflow-hidden w-[160px] h-[160px]">
+        <img alt="Happy Bear" class="sprite sprite-happy"
+          src="https://lh3.googleusercontent.com/aida-public/AB6AXuAU3PdRj9NM-JRJ6Joc5t_N9KdjfU_7AwaXmd6DfKT-ht9Uy9fXwZuqYCU76_MSslEt5T7ZY8Xxorf2SUvQpLuTW2oKWis54ADU5oqOpe0vUTd6gETI-t0wDOpPTDuCqkNNIrJi-BWBF69oyttxx2-RGl2rfQP-AIh_VLmkPqYTGMeHXgaunsfdbLyIj-i6E4aXNZHhoZ_6Te7sogaSy212OB2Z3I2zG5SqGfXw6gfyobUeO0CgZ4NyBxv0x3zNV02sk1ERsoEIkjQW"/>
+      </div>
+    </div>
+
+    <div class="text-4xl mb-4">🥳✨🍦</div>
+    <h2 class="font-headline-lg text-primary mb-2">It's a Date!</h2>
+    <p class="text-body-md text-on-surface-variant mb-6 px-4">
+      Your answers have been sent directly to my phone!<br/>
+      Get ready for the best ice cream date ever! 🍨<br/><br/>
+      I can't wait to see you. ♥
+    </p>
+    <span class="material-symbols-outlined text-primary-container text-5xl heartbeat">favorite</span>
+    <p class="text-[11px] text-outline mt-4 font-bold tracking-widest uppercase">See you very soon! 💕</p>
+  </div>
+
+  <!-- ===== SCREEN 6: NO ENDING ===== -->
+  <div class="screen" id="screen-6">
+    <div class="bear-box sticker-bounce">
+      <div class="overflow-hidden w-[160px] h-[160px]">
+        <img alt="Shy Bear" class="sprite sprite-shy"
+          src="https://lh3.googleusercontent.com/aida-public/AB6AXuAU3PdRj9NM-JRJ6Joc5t_N9KdjfU_7AwaXmd6DfKT-ht9Uy9fXwZuqYCU76_MSslEt5T7ZY8Xxorf2SUvQpLuTW2oKWis54ADU5oqOpe0vUTd6gETI-t0wDOpPTDuCqkNNIrJi-BWBF69oyttxx2-RGl2rfQP-AIh_VLmkPqYTGMeHXgaunsfdbLyIj-i6E4aXNZHhoZ_6Te7sogaSy212OB2Z3I2zG5SqGfXw6gfyobUeO0CgZ4NyBxv0x3zNV02sk1ERsoEIkjQW"/>
+      </div>
+    </div>
+
+    <h2 class="font-headline-lg text-primary mb-2">I understand 💛</h2>
+    <p class="text-handwritten-note text-primary leading-relaxed mb-4">
+      "No pressure at all.<br/>
+      But just know... the offer for<br/>
+      ice cream is always open. 🍦<br/><br/>
+      You're still my favorite person."
+    </p>
+    <div class="flex gap-2">
+      <span class="material-symbols-outlined text-secondary text-2xl">star</span>
+      <span class="material-symbols-outlined text-secondary text-2xl">star</span>
+      <span class="material-symbols-outlined text-secondary text-2xl">star</span>
+    </div>
+  </div>
+
+</div>
+</main>
+
+<script>
+/* ========== STATE ========== */
+let cur = 1, noCount = 0, yesScale = 1;
+const MAX_DODGE = 8;
+let rain = false;
+
+const bearP = document.getElementById('bearProposal');
+const yesBtn = document.getElementById('yesBtn');
+const noBtn = document.getElementById('noBtn');
+
+/* ========== NAVIGATION ========== */
+function goTo(id) {
+  for (let i = 1; i <= 6; i++) {
+    const el = document.getElementById('screen-' + i);
+    el.classList.remove('active');
+    el.style.display = 'none';
+  }
+  cur = id;
+  const next = document.getElementById('screen-' + id);
+  next.style.display = '';
+  void next.offsetWidth;
+  next.classList.add('active');
+
+  // Reset No button position when returning to screen 2
+  if (id === 2) {
+    noBtn.style.position = '';
+    noBtn.style.left = '';
+    noBtn.style.top = '';
+  }
+  if (id === 5) rain = true;
+}
+
+/* ========== YES BUTTON TEXTS ========== */
+const yesTexts = [
+  "YES 💖", "Pretty please? 🥺", "Click here! 👉👈",
+  "I'll buy you food! 🍕", "Come onnn! 🥰",
+  "You literally can't 😂", "Pleaseeee! 💕", "YESSS! 🍦🎉"
+];
+
+/* ========== ELUSIVE NO BUTTON ========== */
+function dodgeNo() {
+  noCount++;
+
+  // Bear → sad
+  bearP.className = 'sprite sprite-sad';
+
+  // Grow yes button
+  yesScale += 0.12;
+  yesBtn.style.transform = 'scale(' + yesScale + ')';
+  yesBtn.textContent = yesTexts[Math.min(noCount, yesTexts.length - 1)];
+
+  // After MAX_DODGE, stop dodging
+  if (noCount >= MAX_DODGE) {
+    noBtn.style.position = '';
+    noBtn.style.left = '';
+    noBtn.style.top = '';
+    noBtn.removeEventListener('mouseenter', dodgeNo);
+    noBtn.removeEventListener('touchstart', dodgeTouch);
+    noBtn.textContent = 'No... 💔';
+    return;
+  }
+
+  // Teleport
+  const w = noBtn.offsetWidth, h = noBtn.offsetHeight;
+  const mx = window.innerWidth - w - 20;
+  const my = window.innerHeight - h - 20;
+  noBtn.style.position = 'fixed';
+  noBtn.style.left = Math.max(10, Math.random() * mx | 0) + 'px';
+  noBtn.style.top = Math.max(10, Math.random() * my | 0) + 'px';
+  noBtn.style.background = '#f8f0ec';
+  noBtn.style.border = '2px solid #efe3db';
+}
+
+function dodgeTouch(e) { e.preventDefault(); dodgeNo(); }
+
+noBtn.addEventListener('mouseenter', dodgeNo);
+noBtn.addEventListener('touchstart', dodgeTouch);
+noBtn.addEventListener('mouseleave', () => { bearP.className = 'sprite sprite-plead'; });
+
+// No click → rejection form (only works after MAX_DODGE)
+noBtn.addEventListener('click', e => {
+  e.stopPropagation();
+  if (noCount < MAX_DODGE) return;
+  goTo(4);
+});
+
+/* ========== YES BUTTON ========== */
+yesBtn.addEventListener('click', () => {
+  bearP.className = 'sprite sprite-happy';
+  const r = yesBtn.getBoundingClientRect();
+  burst(r.left + r.width / 2, r.top + r.height / 2, 80);
+  setTimeout(() => goTo(3), 800);
+});
+
+/* ========== DATE PICKER ========== */
+const now = new Date();
+const nm = now.getMonth() === 11 ? 0 : now.getMonth() + 1;
+const ny = now.getMonth() === 11 ? now.getFullYear() + 1 : now.getFullYear();
+const months = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+document.getElementById('monthLabel').textContent = months[nm] + ' ' + ny;
+const dp = document.getElementById('datePick');
+const p2 = n => String(n).padStart(2, '0');
+const dMax = new Date(ny, nm + 1, 0);
+dp.min = ny + '-' + p2(nm+1) + '-01';
+dp.max = ny + '-' + p2(nm+1) + '-' + p2(dMax.getDate());
+dp.value = dp.min;
+
+/* ========== FLAVOR CARDS ========== */
+document.querySelectorAll('.flavor-card').forEach(card => {
+  card.addEventListener('click', (e) => {
+    if (e.target.tagName === 'INPUT') return;
+    document.querySelectorAll('.flavor-card').forEach(c => c.classList.remove('selected'));
+    card.classList.add('selected');
+    card.querySelector('input').checked = true;
+  });
+});
+
+/* ========== YES FORM SUBMIT ========== */
+document.getElementById('yesForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const btn = document.getElementById('subYes');
+  btn.disabled = true; btn.textContent = 'Sending... 💗';
+
+  const data = {
+    response: 'YES',
+    favorite_thing: document.querySelector('[name="favorite_thing"]').value,
+    date: dp.value,
+    flavor: (document.querySelector('input[name="vibe"]:checked') || {}).value || ''
+  };
+
+  const r = btn.getBoundingClientRect();
+  burst(r.left + r.width / 2, r.top + r.height / 2, 60);
+
+  fetch('https://formspree.io/f/xnjyedoq', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+    body: JSON.stringify(data)
+  }).finally(() => { rain = true; goTo(5); });
+});
+
+/* ========== NO FORM SUBMIT ========== */
+document.getElementById('noForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const btn = document.getElementById('subNo');
+  btn.disabled = true; btn.textContent = 'Sending... 📩';
+
+  const data = {
+    response: 'NO',
+    reason: document.querySelector('[name="reason"]').value,
+    prefer_instead: document.querySelector('[name="prefer_instead"]').value
+  };
+
+  fetch('https://formspree.io/f/xnjyedoq', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+    body: JSON.stringify(data)
+  }).finally(() => goTo(6));
+});
+
+/* ========== ATMOSPHERE ========== */
+function initAtmosphere() {
+  const stars = document.getElementById('starLayer');
+  for (let i = 0; i < 30; i++) {
+    const s = document.createElement('div');
+    s.className = 'twinkling-star';
+    s.style.left = Math.random() * 100 + '%';
+    s.style.top = Math.random() * 100 + '%';
+    s.style.animationDelay = Math.random() * 3 + 's';
+    s.style.width = (3 + Math.random() * 4) + 'px';
+    s.style.height = s.style.width;
+    stars.appendChild(s);
+  }
+
+  const hearts = document.getElementById('heartLayer');
+  for (let i = 0; i < 15; i++) {
+    const h = document.createElement('span');
+    h.className = 'material-symbols-outlined floating-heart';
+    h.innerText = 'favorite';
+    h.style.left = Math.random() * 100 + '%';
+    h.style.cssText += '--dur:' + (8 + Math.random() * 8) + 's;--del:' + Math.random() * 10 + 's;';
+    h.style.fontSize = (10 + Math.random() * 20) + 'px';
+    hearts.appendChild(h);
+  }
+}
+initAtmosphere();
+
+/* ========== CANVAS HEART CONFETTI ========== */
+const cvs = document.getElementById('confetti');
+const ctx = cvs.getContext('2d');
+let pts = [];
+function sz() { cvs.width = innerWidth; cvs.height = innerHeight; }
+addEventListener('resize', sz); sz();
+
+const pc = ['#e5989b','#ffd167','#ffdad2','#8b4c50','#ffb4a2','#ffb3b5'];
+
+function drawH(x,y,s,r,c,a) {
+  ctx.save(); ctx.translate(x,y); ctx.rotate(r);
+  ctx.globalAlpha = a; ctx.fillStyle = c;
+  ctx.beginPath(); ctx.moveTo(0,-s/4);
+  ctx.bezierCurveTo(s/2,-s,s,-s/3,0,s*0.75);
+  ctx.bezierCurveTo(-s,-s/3,-s/2,-s,0,-s/4);
+  ctx.fill(); ctx.restore();
+}
+
+function burst(cx,cy,n) {
+  for (let i=0;i<n;i++) {
+    const a=Math.random()*Math.PI*2, sp=3+Math.random()*6;
+    pts.push({x:cx,y:cy,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-2,
+      s:6+Math.random()*14,r:Math.random()*Math.PI,
+      vr:(Math.random()-.5)*.1,c:pc[Math.random()*pc.length|0],
+      a:1,rn:false});
+  }
+}
+
+function tick() {
+  ctx.clearRect(0,0,cvs.width,cvs.height);
+  if (rain && Math.random() < 0.15) {
+    pts.push({x:Math.random()*cvs.width,y:-20,vx:(Math.random()-.5)*.5,
+      vy:1+Math.random()*1.8,s:8+Math.random()*12,r:Math.random()*Math.PI,
+      vr:(Math.random()-.5)*.02,c:pc[Math.random()*pc.length|0],
+      a:.3+Math.random()*.4,rn:true,sw:.01+Math.random()*.02,so:Math.random()*6.28});
+  }
+  pts=pts.filter(p=>{
+    if(p.rn){p.y+=p.vy;p.x+=p.vx+Math.sin(p.y*p.sw+p.so)*.4;p.r+=p.vr}
+    else{p.x+=p.vx;p.y+=p.vy;p.vy+=.1;p.vx*=.98;p.r+=p.vr;p.a-=.015}
+    drawH(p.x,p.y,p.s,p.r,p.c,p.a);
+    return p.rn?p.y<cvs.height+20:p.a>0;
+  });
+  requestAnimationFrame(tick);
+}
+tick();
+</script>
+</body>
+</html>
